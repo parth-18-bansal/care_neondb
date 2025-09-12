@@ -1,0 +1,25 @@
+services:
+  backend:
+    image: sample_app
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://neon:npg@db:5432/care?sslmode=require
+    depends_on:
+      db:
+        condition: service_started
+
+    
+
+  db:
+    image: neondatabase/neon_local:latest
+    ports:
+    - '5432:5432'
+    environment:
+      NEON_API_KEY: n<neon-db>
+      NEON_PROJECT_ID: snowy-queen-01896872
+      PARENT_BRANCH_ID: br-hidden-band-adol6joz
